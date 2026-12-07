@@ -1,78 +1,111 @@
-# Run 2026-11-30T16:53:52Z
+# Run 2026-12-07T16:56:37Z
 
-- Actieve vacatures in feed: **196**
-- Nieuw vandaag: **15**, gesloten vandaag: **1**
-- Bedrijven: 294 ok, 74 fout, 146 overgeslagen
-- Claude (claude-haiku-5-5): 450 aanroepen, 2565561 invoer- en 235443 uitvoertokens, circa $0.37 (plafond $5.00), 1 afgekapte pagina's, 0 weigeringen
+- Actieve vacatures in feed: **205**
+- Nieuw vandaag: **24**, gesloten vandaag: **15**
+- Bedrijven: 286 ok, 83 fout, 145 overgeslagen
+- Claude (claude-haiku-5-5): 478 aanroepen, 2487074 invoer- en 258314 uitvoertokens, circa $0.38 (plafond $5.00), 1 afgekapte pagina's, 0 weigeringen
 
 ## Nieuw
-- Tada (Indonesia) — [Finance Manager](https://www.usetada.com/en/careers/finance-manager/)
-- Pluxee Belgium — [Merchants Market Insight Manager](https://pluxee.wd3.myworkdayjobs.com/en-US/Pluxee_Career_Site/job/Bruxelles/Merchant-Business-Development-Manager_R4311)
-- OffiNeeds — [Business Development Manager](https://offineeds.zohorecruit.com/jobs/Careers/661758000007153001/Business-Development-Manager?source=CareerSite)
-- O.C. Tanner — [Client Strategist](https://octanner.wd501.myworkdayjobs.com/O_C_Tanner/job/USA---Utah-Salt-Lake-City-Headquarters/Client-Strategist_JR26-320)
-- Global Hotel Card by Expedia (Expedia Group) — [Director, Loyalty Strategy & Operations](https://careers.expediagroup.com/job/director-loyalty-strategy-amp-operations/seattle-wa/R-110968-1/)
-- Global Hotel Card by Expedia (Expedia Group) — [Director, Loyalty Strategy & Operations](https://careers.expediagroup.com/job/director-loyalty-strategy-amp-operations/new-york-ny/R-110968/)
-- Giftcard.cl (Cencosud) — [Jefe Comercial Loyalty (reemplazo pre y post natal)](https://Cencosud.csod.com/ux/ats/careersite/5/home/requisition/15574?c=cencosud)
-- Flybuys (Loyalty Pacific) — [Head of Risk](https://www.livehire.com/careers/flybuys/job/BG3FN/BKGK3LL8KA/head-of-risk)
-- Flybuys (Loyalty Pacific) — [Social Content Creator](https://www.livehire.com/careers/flybuys/job/EMFFK/77DMEL44LT/social-content-creator)
-- Ferns N Petals (FNP Corporate) — [Project Manager – Post Sales (B2B Corporate Gifting)](https://www.fnp.com/info/careers)
-- Caju — [Customer Success Manager – Grandes Contas B2B](https://caju.gupy.io/jobs/12929916?jobBoardSource=gupy_public_page)
-- Caju — [Analista de CRM Pleno - Retenção](https://caju.gupy.io/jobs/12039552?jobBoardSource=gupy_public_page)
-- Bongo (Smartbox Group Belgium) — [Team Lead & KAM](https://smartbox.bamboohr.com/careers/453?source=aWQ9MTQ=)
-- Bonda by Cuponstar — [Marketing Specialist (PR & Eventos)](https://bonda.peopleforce.io/careers/v/238118-marketing-specialist-pr-eventos-i-argentina)
-- Belonio (Epassi Group) — [Sales Manager (f/m/d) - Telefonische Akquise Firmenfitness & Corporate Benefits (B2B)](https://emp.jobylon.com/jobs/310761-epassi-deutschland-gmbh-ehem-hansefit-sales-manager-fmd-telefonische-akquise-firmenfitness-corporate-benefits-b2b/)
+- iFood Benefícios — [Executivo(a) Comercial Closer](https://carreiras.ifood.com.br/job/8963455002/)
+- ValueNet HR & Digital — [Kundenberater (all genders) – Fokus Versicherungsberatung](https://valuenet-group.jobs.personio.de/job/2921595)
+- VR Benefícios — [Executivo Contas III - Região Sul (RS/SC)](https://vr.inhire.app/vagas/51502ba3-f6f0-4b54-9f41-c3b44b71bff1/executivo-contas-iii-regiao-sul-rssc)
+- Toka Internacional — [Asesor Comercial](https://mx.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-asesor-comercial-en-tijuana-1661186C1FA2B5FD61373E686DCF3405)
+- Toka Internacional — [Asesor Comercial](https://mx.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-asesor-comercial-en-juarez-751DBFB568CAF43C61373E686DCF3405)
+- TDS Gift Cards — [Manager, Client Strategy: Europe](https://jobs.jobvite.com/tds-giftcards/job/oGf9Bfwp)
+- Swile Brasil — [Sales Executive Small Business](https://jobs.lever.co/swile/78e3232f-ac8e-4f21-b0ab-d2acfb098be4)
+- Reward Gateway / Edenred (AU) — [Product & Growth Marketing Manager](https://careers.rewardgateway.com/join-us/627396-product-growth-marketing-manager)
+- Pixalink — [Sales Executives](https://pixalink.io/careers/sales-executives/)
+- Pixalink — [Senior Marketing Executive — B2B Software & Digital Marketing](https://pixalink.io/careers/senior-marketing-executive-b2b-software-digital-marketing/)
+- One10 — [Event Manager, Senior (Conferences)](https://one10llc.wd108.myworkdayjobs.com/ONE10/job/Minneapolis-Minnesota/Event-Manager--Senior--Conferences-_R100178)
+- IDT Corporation — [Brand Ambassador BOSS Revolution, Sales - Outside](https://jobs.lever.co/idt/09101f0b-5111-4e69-a646-a146b902da21)
+- IDT Corporation — [Brand Ambassador BOSS Revolution, Sales - Outside](https://jobs.lever.co/idt/54621ed0-43a0-4350-8426-79a788b5d5fd)
+- Humand — [Account Executive SMB - Argentina](https://careers.humand.co/jobs/703118-account-executive-smb-argentina)
+- Hrmony — [Sales Manager (m/w/d) - mid-level](https://join.com/companies/hrmony/17006076?widgetv2=true&pid=d73d1a20e99ab4ced633)
+- Giftogram — [AI Operations Specialist](https://job-boards.greenhouse.io/giftogram/jobs/4527070009)
+- Edenred México — [Head of Marketing Pay Americas](https://wd3.myworkdaysite.com/recruiting/edenpeople/Edenred_Careers/job/Mexico---Mexico-City/Head-of-Marketing-Pay-Americas_JR021685-1)
+- EWEL — [マネージャー候補 | 健康保険組合の運営サポート | 業界未経験歓迎](https://recruit.jobcan.jp/ewel/job_offers/2313288?hide_breadcrumb=false&hide_search=false)
+- Capital One Shopping — [Director of Business Development - Gift Card Partnerships - Capital One Ad Solutions](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Richmond-VA/Director-of-Business-Development---Gift-Card-Partnerships---Capital-One-Ad-Solutions--Remote-_R1006822-1)
+- Capital One Shopping — [Manager, Business Development - Gift Card Partnerships](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Richmond-VA/Manager--Business-Development---Gift-Card-Partnerships---Capital-One-Ad-Solutions--Remote-_R1006827-1)
+- Buzzvil — [[Revenue Product] Operation Manager (경력 무관)](https://buzzvil.career.greetinghr.com/ko/o/243415)
+- BCS Benefits — [Key Account Executive Benelux (New Business)](https://bcs.nl/vacatures?lang=nl-NL&job=398854&q=Key-Account-Executive-Benelux-New-Business-&api=false)
+- Alleo by Epassi — [Demand Generation Manager](https://emp.jobylon.com/jobs/400801-bedrijfsfitness-nederland-epassi-group-demand-generation-manager-amsterdam/)
+- Alelo — [Especialista de Novos Negócios III](https://alelo.inhire.app/vagas/c2590387-30b2-46aa-a582-5d8a18dee585/especialista-de-novos-negocios-iii)
 
 ## Gesloten
-- Belonio (Epassi Group) — Marketing Manager (m/f/d)
+- Alelo — Analista de Produtos SR- Novo Negócios
+- Buzzvil — [Global Market] Operation Manager (경력 3년 미만)
+- Humand — Account Executive SMB - LATAM
+- iFood Benefícios — iFood Pago - Gerente de Business Operations e Seguros Corporativos
+- Giftogram — AI Operations Manager
+- Swile Brasil — Account Executive Expert | Enterprise
+- Loyltworks — Business Development Executive
+- Toka Internacional — Analista de inventarios
+- Toka Internacional — Ejecutivo de emisión e inventarios
+- One10 — Account Director
+- EWEL — 福利厚生サービスの企画営業
+- VR Benefícios — Executivo Canais IV
+- Edenred México — Gerencia Comercial Hunter
+- Puntos Colombia — Ejecutivo Comercial Adquisicion Aliados
+- Puntos Colombia — Gestor Aliados - 1277
 
-## Fouten (74)
-- BENELUX-DE|Blackhawk Network Germany: ConnectTimeout: HTTPSConnectionPool(host='www.blackhawknetwork.de', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.blackhawknetwork.de', port=443) at 0x7d5390afe
+## Fouten (83)
+- BENELUX-DE|Blackhawk Network Germany: ConnectTimeout: HTTPSConnectionPool(host='www.blackhawknetwork.de', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.blackhawknetwork.de', port=443) at 0x7bd5aa848
 - BENELUX-DE|Blackhawk Network Netherlands: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - BENELUX-DE|DeutschlandCard: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - BENELUX-DE|Joyn: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - BENELUX-DE|Loyalty Prime: ConnectionError: HTTPSConnectionPool(host='www.loyaltyprime.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError("HTTPSConnection(host='www.loyaltyprime.com', port=443): Failed to establish 
 - BENELUX-DE|Motisha: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - BENELUX-DE|Officient: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
-- BENELUX-DE|Talon.One: RuntimeError: geen vacaturelijst gevonden (links_elsewhere)
 - BENELUX-DE|VVV Cadeaukaarten: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
+- BENELUX-DE|Vanbreda Risk & Benefits: RuntimeError: pagina leeg of geblokkeerd
+- BENELUX-DE|Wonderbox Belgium: HTTPError: 429 Client Error: Too Many Requests for url: https://wonderbox.wd3.myworkdayjobs.com/wday/cxs/wonderbox/WONDERBOX_GROUP_CAREERS/jobs
+- BENELUX-DE|Wonderbox NL: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - LATAM|Cliento: RuntimeError: pagina leeg of geblokkeerd
 - LATAM|Digital Rewards: RuntimeError: pagina leeg of geblokkeerd
 - LATAM|GiftPoint: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
-- LATAM|Lealto: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
+- LATAM|Lealto: Error: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://lealto.com/
+Call log:
+  - navigating to "https://lealto.com/", waiting until "domcontentloaded"
+
+- LATAM|Mega Incentivos: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - LATAM|OMC Payments (Oh My Card): RuntimeError: pagina leeg of geblokkeerd
+- LATAM|Pluxee Perú: HTTPError: 429 Client Error: Too Many Requests for url: https://pluxee.wd3.myworkdayjobs.com/wday/cxs/pluxee/Pluxee_Career_Site/jobs
+- LATAM|Pluxee Uruguay: HTTPError: 429 Client Error: Too Many Requests for url: https://pluxee.wd3.myworkdayjobs.com/wday/cxs/pluxee/Pluxee_Career_Site/jobs
 - LATAM|Promotick: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
+- LATAM|Puntospoint: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - LATAM|Rewardix: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - LATAM|Up Sí Vale: RuntimeError: geen vacaturelijst gevonden (links_elsewhere)
 - LATAM|Wellhub (ex-Gympass): RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - LATAM|amiPASS: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
-- MEAPAC|10bis (Ten Bis): RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
-- MEAPAC|91APP: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
+- MEAPAC|10bis (Ten Bis): RuntimeError: geen vacaturelijst gevonden (links_elsewhere)
+- MEAPAC|91APP: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - MEAPAC|Ascenda: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - MEAPAC|Biggloyalty: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
-- MEAPAC|Blackhawk Network Australia: ConnectTimeout: HTTPSConnectionPool(host='blackhawknetwork.com.au', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='blackhawknetwork.com.au', port=443) at 0x7d539271e
+- MEAPAC|Blackhawk Network Australia: ConnectTimeout: HTTPSConnectionPool(host='blackhawknetwork.com.au', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='blackhawknetwork.com.au', port=443) at 0x7bd5ab7e1
 - MEAPAC|Blackhawk Network Hong Kong: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
-- MEAPAC|Capillary Arabia: RuntimeError: pagina leeg of geblokkeerd
+- MEAPAC|Capillary Arabia: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - MEAPAC|Capillary Technologies: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
-- MEAPAC|Capillary Technologies (SG): RuntimeError: pagina leeg of geblokkeerd
-- MEAPAC|Employment Hero: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
+- MEAPAC|Capillary Technologies (SG): RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - MEAPAC|EnKash: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - MEAPAC|Everstage: RuntimeError: geen vacaturelijst gevonden (links_elsewhere)
 - MEAPAC|Fave: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - MEAPAC|Gift Empire: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - MEAPAC|GiftOne (Apex One Global): RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - MEAPAC|Giftano: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
-- MEAPAC|Giftaway Inc.: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
+- MEAPAC|Giftaway Inc.: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - MEAPAC|HAPPY GO (DDIM): RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
-- MEAPAC|Interlink: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
-- MEAPAC|Korea Culture Promotion (Cultureland): RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
+- MEAPAC|Interlink: ConnectTimeout: HTTPSConnectionPool(host='interlink.com.tr', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='interlink.com.tr', port=443) at 0x7bd5aaf63ec0>, 'Connect
+- MEAPAC|Korea Culture Promotion (Cultureland): ConnectTimeout: HTTPSConnectionPool(host='www.cultureland.co.kr', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.cultureland.co.kr', port=443) at 0x7bd5ab993290>
+- MEAPAC|MH Global: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - MEAPAC|Majid Al Futtaim (SHARE): RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - MEAPAC|MetropolCard: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - MEAPAC|Multinet Up: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - MEAPAC|Ocard: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
-- MEAPAC|Onsurity: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
+- MEAPAC|Onsurity: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - MEAPAC|Ooredoo Nojoom: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - MEAPAC|Pluxee India: HTTPError: 429 Client Error: Too Many Requests for url: https://pluxee.wd3.myworkdayjobs.com/wday/cxs/pluxee/Pluxee_Career_Site/jobs
 - MEAPAC|Pluxee Türkiye: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
+- MEAPAC|Razer Gold: HTTPError: 429 Client Error: Too Many Requests for url: https://razer.wd3.myworkdayjobs.com/wday/cxs/razer/Careers/jobs
 - MEAPAC|Smilie: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - MEAPAC|UniPin: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - MEAPAC|UrBox: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
@@ -82,15 +115,20 @@
 - MEAPAC|epay New Zealand (Prezzy Card): SSLError: HTTPSConnectionPool(host='epaynz.co.nz', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostna
 - MEAPAC|giftee Inc.: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - USA|AAA: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
+- USA|AMC Theatres: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - USA|American Airlines: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - USA|Awardco: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - USA|Best Buy: ReadTimeout: HTTPSConnectionPool(host='www.bestbuy.com', port=443): Read timed out. (read timeout=25)
 - USA|Blackhawk Network (BHN / BHN|Tango): RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - USA|C.A. Short Company: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
+- USA|Centricity: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - USA|Extu: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - USA|GThankYou: RuntimeError: pagina leeg of geblokkeerd
 - USA|Honeyfund: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
-- USA|Incentive Concepts: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
+- USA|Incentive Concepts: Error: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.incentiveconcepts.com/
+Call log:
+  - navigating to "https://www.incentiveconcepts.com/", waiting until "domcontentloaded"
+
 - USA|Interval International: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 - USA|MIT: RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - USA|PLI (PLI Cards): RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
@@ -101,7 +139,7 @@
 - USA|The Wolfe Companies (GiftYa): RuntimeError: geen vacaturelijst gevonden (blocked_or_empty)
 - USA|Totus: RuntimeError: geen vacaturelijst gevonden (not_a_careers_page)
 
-## Overgeslagen (146)
+## Overgeslagen (145)
 - BENELUX-DE|Air Miles / Loyalty Management Netherlands: alleen LinkedIn (niet uit te lezen zonder login)
 - BENELUX-DE|Boncado (JALM SRL): geen vacaturepagina op de website
 - BENELUX-DE|De Nationale Bioscoopbon: geen vacaturepagina op de website
@@ -185,7 +223,6 @@
 - MEAPAC|Loylogic: alleen LinkedIn (niet uit te lezen zonder login)
 - MEAPAC|Loylty Rewardz: alleen LinkedIn (niet uit te lezen zonder login)
 - MEAPAC|Luvu: geen vacaturepagina op de website
-- MEAPAC|MH Global: geen vacaturepagina op de website
 - MEAPAC|Mooments: alleen LinkedIn (niet uit te lezen zonder login)
 - MEAPAC|Multipass: geen vacaturepagina op de website
 - MEAPAC|MyBenefits: alleen LinkedIn (niet uit te lezen zonder login)
@@ -193,7 +230,6 @@
 - MEAPAC|Nugttah: alleen LinkedIn (niet uit te lezen zonder login)
 - MEAPAC|Octopus Cards Limited: geen vacaturepagina op de website
 - MEAPAC|Paye Kart: geen vacaturepagina op de website
-- MEAPAC|Pixalink: geen vacaturepagina op de website
 - MEAPAC|Pointspot (Readyplanet): alleen LinkedIn (niet uit te lezen zonder login)
 - MEAPAC|PraisePal: geen vacaturepagina op de website
 - MEAPAC|Rabbit Rewards: alleen LinkedIn (niet uit te lezen zonder login)
@@ -203,6 +239,7 @@
 - MEAPAC|Rewardz (Singapore): alleen LinkedIn (niet uit te lezen zonder login)
 - MEAPAC|Stamp Me: geen vacaturepagina op de website
 - MEAPAC|TCN – The Card Network: alleen LinkedIn (niet uit te lezen zonder login)
+- MEAPAC|Ultra Voucher: verwijst naar LinkedIn
 - MEAPAC|Utop (FPT Group): geen vacaturepagina op de website
 - MEAPAC|Valuecard: alleen LinkedIn (niet uit te lezen zonder login)
 - MEAPAC|hediyemo (Mivento): geen vacaturepagina op de website
@@ -248,12 +285,3 @@
 - USA|V2 Incentives, LP: geen vacaturepagina op de website
 - USA|Vibe SMG, Inc.: geen vacaturepagina op de website
 - USA|Virtual Incentives: verwijst naar LinkedIn
-
-## Meldingen
-- U.S. Bank | HR&C Product Portfolio Lead - Total Rewards: 429 Client Error: Too Many Requests for url: https://usbank.wd1.myworkdayjobs.com/wday/cxs/usbank/US_Bank_Careers/job/Minneapolis-MN/HR-C-Product-Portfolio-Lead
-- Pluxee Perú | Country Sales Director: 429 Client Error: Too Many Requests for url: https://pluxee.wd3.myworkdayjobs.com/wday/cxs/pluxee/Pluxee_Career_Site/job/Manila/Country-Sales-Director_R4792
-- Pluxee Perú | Key Account Manager - Large Accounts: 429 Client Error: Too Many Requests for url: https://pluxee.wd3.myworkdayjobs.com/wday/cxs/pluxee/Pluxee_Career_Site/job/Bertrange/Key-Account-Manager---Large-A
-- Pluxee Perú | Key Account Manager: 429 Client Error: Too Many Requests for url: https://pluxee.wd3.myworkdayjobs.com/wday/cxs/pluxee/Pluxee_Career_Site/job/Chennai/Key-Account-Manager_R4833
-- Pluxee Deutschland | Key Account Manager: 429 Client Error: Too Many Requests for url: https://pluxee.wd3.myworkdayjobs.com/wday/cxs/pluxee/Pluxee_Career_Site/job/Bengaluru/Field-Sales-Clients-Hunter-La
-- Pluxee Perú | Merchants Sales Account Manager: 429 Client Error: Too Many Requests for url: https://pluxee.wd3.myworkdayjobs.com/wday/cxs/pluxee/Pluxee_Career_Site/job/Hybrid_Romania/Merchants-Sales-Account-
-- Pluxee Deutschland | Merchant Relationship Manager: 429 Client Error: Too Many Requests for url: https://pluxee.wd3.myworkdayjobs.com/wday/cxs/pluxee/Pluxee_Career_Site/job/Chennai/Merchant-Relationship-Manager_R
