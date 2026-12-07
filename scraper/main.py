@@ -244,8 +244,8 @@ def process_company(c, state, use_llm, log):
             j["last_seen"], j["missing"] = TODAY, 0
             if j["status"] == "closed":
                 j["status"] = "active"
-        else:
-            j["missing"] = j.get("missing", 0) + 1
+        elif j.get("missed_on") != TODAY:   # een tweede run op dezelfde dag telt niet als nog een keer gemist
+            j["missing"], j["missed_on"] = j.get("missing", 0) + 1, TODAY
             if j["status"] == "active" and j["missing"] >= CLOSE_AFTER_MISSING:
                 j["status"], j["closed_on"] = "closed", TODAY
     # Dezelfde functie staat al in de feed en is vandaag nog gezien: niet nog een keer opnemen.
