@@ -75,7 +75,7 @@ def write_all(state, run_keys, log, root):
             "<url>%s</url><location>%s</location><country>%s</country><region>%s</region><remote>%s</remote>"
             "<category>%s</category><job_type>%s</job_type><posted_at>%s</posted_at>"
             "<description>%s</description></job>"
-            % (job_id(k), escape(j["title"]), escape(j["company"]), escape(j.get("company_url", "")),
+            % (j.get("pid") or job_id(k), escape(j["title"]), escape(j["company"]), escape(j.get("company_url", "")),
                escape(j["url"]), escape(j.get("location", "")), escape(j.get("country", "")), escape(j["region"]),
                "true" if j.get("remote") else "false", escape(j.get("category", "")), escape(j.get("job_type", "")),
                j["first_seen"], cdata(j.get("description_html", "")))
@@ -84,7 +84,7 @@ def write_all(state, run_keys, log, root):
         '<?xml version="1.0" encoding="UTF-8"?>\n<jobs generated="%s" count="%d">\n%s\n</jobs>\n'
         % (now, len(items), "\n".join(items)), encoding="utf-8")
     (pub / "jobs.json").write_text(
-        json.dumps({"generated": now, "jobs": [dict(j, id=job_id(k)) for k, j in active]}, ensure_ascii=False),
+        json.dumps({"generated": now, "jobs": [dict(j, id=j.get("pid") or job_id(k)) for k, j in active]}, ensure_ascii=False),
         encoding="utf-8")
 
     # JBoard's Web Page Scraper leest schema.org JobPosting-gegevens. Die staan op de overzichtspagina
@@ -93,7 +93,7 @@ def write_all(state, run_keys, log, root):
     jobs_dir.mkdir(exist_ok=True)
     keep, rows, all_ld = set(), [], []
     for k, j in active:
-        jid = job_id(k)
+        jid = j.get("pid") or job_id(k)
         keep.add(jid + ".html")
         ld = json_ld(jid, j)
         all_ld.append(ld)

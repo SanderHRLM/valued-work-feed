@@ -46,9 +46,27 @@ def save_state(state):
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
 
 
+TRACKING = ("utm_", "source=", "ref=", "refid=", "trackingid=", "position=", "pagenum=", "gh_src=", "lever-source")
+
+
+def norm_title(title):
+    return re.sub(r"\s+", " ", title or "").casefold().strip()
+
+
+def titles(j):
+    """Alle titels waaronder een opgeslagen vacature bekend is (zoals op de site en zoals gepubliceerd)."""
+    return {norm_title(j.get("title")), norm_title(j.get("src_title"))} - {""}
+
+
+def public_id(k, j):
+    return j.get("pid") or output.job_id(k)
+
+
 def norm_url(url):
     u = urlparse(url.strip())
-    query = "&".join(p for p in u.query.split("&") if p and not p.lower().startswith(("utm_", "source=", "ref=")))
+    query = "&".join(p for p in u.query.split("&") if p and not p.lower().startswith(TRACKING))
+    if "linkedin.com" in u.netloc.lower():
+        query = ""   # LinkedIn plakt bij elk bezoek andere volgcodes aan dezelfde vacature
     return urlunparse((u.scheme, u.netloc.lower(), u.path.rstrip("/") or "/", "", query, ""))
 
 
@@ -230,23 +248,63 @@ def process_company(c, state, use_llm, log):
             j["missing"] = j.get("missing", 0) + 1
             if j["status"] == "active" and j["missing"] >= CLOSE_AFTER_MISSING:
                 j["status"], j["closed_on"] = "closed", TODAY
-    active = sum(1 for j in mine.values() if j["status"] == "active")
+    # Dezelfde functie staat al in de feed en is vandaag nog gezien: niet nog een keer opnemen.
+    live = set()
+    for k, j in mine.items():
+        if j["status"] == "active" and k in seen:
+            live |= titles(j)
+    new = [(k, cand) for k, cand in new if norm_title(cand["title"]) not in live]
+    # Opnieuw geplaatst: zelfde functie, nieuw adres bij de werkgever. De nieuwe neemt de plek en het
+    # publieke adres van de oude over, zodat de link op valued.work blijft werken.
+    reposts, fresh = [], []
+    for k, cand in new:
+        t = norm_title(cand["title"])
+        old = next(((ok, oj) for ok, oj in sorted(mine.items(), key=lambda x: x[1]["first_seen"], reverse=True)
+                    if ok not in seen and ok != k and t in titles(oj) and not oj.get("moved")
+                    and (oj["status"] == "active" or (oj["status"] == "closed" and oj.get("closed_on")))), None)
+        if old and not any(r[2][0] == old[0] for r in reposts):
+            reposts.append((k, cand, old))
+        else:
+            fresh.append((k, cand))
     added = 0
-    slots = MAX_ACTIVE_PER_COMPANY - active
-    if new and use_llm and slots > 0:
+    if use_llm and (reposts or fresh):
         from . import llm
 
+        moved = 0
+        for k, cand, (ok, oj) in reposts:
+            was_active = oj["status"] == "active"
+            if not was_active and sum(1 for j in mine.values() if j["status"] == "active") + moved >= MAX_ACTIVE_PER_COMPANY:
+                fresh.append((k, cand))
+                continue
+            try:
+                if _assess_and_store(state, k, c, cand, llm, pid=public_id(ok, oj), first_seen=oj["first_seen"]):
+                    oj.update(status="closed", closed_on=oj.get("closed_on") or TODAY, moved=k,
+                              reason="opnieuw geplaatst door de werkgever")
+                    moved += 1
+                    added += 0 if was_active else 1
+            except Exception as e:  # noqa: BLE001
+                log.append("%s | %s: %s" % (c["company"], cand["title"], str(e)[:160]))
+        active = sum(1 for j in mine.values() if j["status"] == "active")
+        slots = MAX_ACTIVE_PER_COMPANY - active - moved
+        new, got = fresh, 0
         # Meer kandidaten dan plekken: Claude kiest op titel de beste, in volgorde van voorkeur.
-        if len(new) > slots:
+        if new and slots > 0 and len(new) > slots:
             order = list(dict.fromkeys(llm.triage(c, [cand for _, cand in new], slots + SPARE_CANDIDATES)))
             new = [new[i] for i in order]
-        for k, cand in new[: slots + SPARE_CANDIDATES]:
-            if added >= slots:
+        taken = set()
+        for k, cand in new[: max(slots, 0) + SPARE_CANDIDATES]:
+            if got >= slots:
                 break
+            if norm_title(cand["title"]) in taken:
+                continue
             try:
-                added += _assess_and_store(state, k, c, cand, llm)
+                ok_ = _assess_and_store(state, k, c, cand, llm)
+                got += ok_
+                if ok_:
+                    taken.add(norm_title(cand["title"]))
             except Exception as e:  # noqa: BLE001 - één vacature mag de rest niet tegenhouden
                 log.append("%s | %s: %s" % (c["company"], cand["title"], str(e)[:160]))
+        added += got
     cstate.update(status="ok", note=source, fails=0, last_ok=TODAY, listed=len(seen), new=added)
 
 
@@ -272,7 +330,24 @@ def drop_duplicates(state, log):
                 first.setdefault(s, j)
 
 
-def _assess_and_store(state, k, c, cand, llm):
+def drop_same_title(state, log):
+    """Eén bedrijf, twee keer dezelfde functietitel in de feed: houd er één, de andere wacht op een plek."""
+    first = {}
+    # Eerst wie het laatst nog op de site van de werkgever stond, daarna de oudste.
+    order = sorted(state["jobs"], key=lambda k: (state["jobs"][k]["first_seen"], k))
+    for k in sorted(order, key=lambda k: state["jobs"][k]["last_seen"], reverse=True):
+        j = state["jobs"][k]
+        if j["status"] != "active":
+            continue
+        sig = (j["company_key"], norm_title(j["title"]))
+        if sig in first:
+            j.update(status="skipped", reason="zelfde functie staat al in de feed", description_html="")
+            log.append("%s | %s: staat al in de feed, niet dubbel opgenomen" % (j["company"], j["title"]))
+        else:
+            first[sig] = j
+
+
+def _assess_and_store(state, k, c, cand, llm, **keep):
     desc = cand.get("description_html") or ""
     if not desc and cand.get("detail"):
         desc = ats.fetch_detail(cand["detail"])
@@ -289,7 +364,8 @@ def _assess_and_store(state, k, c, cand, llm):
         ok, res["reason"] = False, "geen bruikbare vacaturetekst"
     _store(state, k, c, cand, "active" if ok else "rejected", reason=res["reason"], title=res["title"] or cand["title"],
            category=res["category"], job_type=res["job_type"], location=res["location"] or cand.get("location", ""),
-           remote=bool(res["remote"] or cand.get("remote")), description_html=body if ok else "")
+           remote=bool(res["remote"] or cand.get("remote")), description_html=body if ok else "",
+           src_title=cand["title"], **(keep if ok else {}))
     return 1 if ok else 0
 
 
@@ -363,6 +439,7 @@ def main():
         log.append("Tijd op: %d bedrijven niet bekeken, die gaan de volgende run voor." % len(late))
 
     drop_duplicates(state, log)
+    drop_same_title(state, log)
     save_state(state)
     stats = output.write_all(state, [company_key(c) for c in companies], log, ROOT)
     print(stats["summary"])
