@@ -12,7 +12,7 @@ import threading
 import traceback
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse, urlunparse
 
@@ -44,6 +44,26 @@ def load_state():
 def save_state(state):
     STATE_PATH.parent.mkdir(exist_ok=True)
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+
+
+MAX_AGE_DAYS = 30      # zo lang staat een vacature in de feed; JBoard laat hem na 30 dagen ook verlopen
+NO_REPEAT_DAYS = 90    # zo lang wordt dezelfde functie bij hetzelfde bedrijf daarna niet opnieuw opgenomen
+
+
+def days_ago(n):
+    return (date.fromisoformat(TODAY) - timedelta(days=n)).isoformat()
+
+
+def expire_old(state, log):
+    """Vacatures die MAX_AGE_DAYS in de feed staan gaan eruit, zodat er plek komt voor andere."""
+    limit, n = days_ago(MAX_AGE_DAYS), 0
+    for j in state["jobs"].values():
+        if j["status"] == "active" and j["first_seen"] <= limit:
+            j.update(status="expired", expired_on=TODAY, description_html="",
+                     reason="%d dagen in de feed gestaan" % MAX_AGE_DAYS)
+            n += 1
+    if n:
+        log.append("%d vacatures stonden %d dagen in de feed en zijn losgelaten." % (n, MAX_AGE_DAYS))
 
 
 TRACKING = ("utm_", "source=", "ref=", "refid=", "trackingid=", "position=", "pagenum=", "gh_src=", "lever-source")
@@ -249,9 +269,10 @@ def process_company(c, state, use_llm, log):
             if j["status"] == "active" and j["missing"] >= CLOSE_AFTER_MISSING:
                 j["status"], j["closed_on"] = "closed", TODAY
     # Dezelfde functie staat al in de feed en is vandaag nog gezien: niet nog een keer opnemen.
-    live = set()
+    # Ook niet: een functie die kort geleden na de maximale termijn uit de feed is gegaan.
+    live, recent = set(), days_ago(NO_REPEAT_DAYS)
     for k, j in mine.items():
-        if j["status"] == "active" and k in seen:
+        if (j["status"] == "active" and k in seen) or (j["status"] == "expired" and j.get("expired_on", "") > recent):
             live |= titles(j)
     new = [(k, cand) for k, cand in new if norm_title(cand["title"]) not in live]
     # Opnieuw geplaatst: zelfde functie, nieuw adres bij de werkgever. De nieuwe neemt de plek en het
@@ -414,6 +435,7 @@ def main():
         state["rules"] = rules
         log.append("Selectieregels gewijzigd: alle vacatures worden opnieuw gekozen.")
 
+    expire_old(state, log)
     started, late = time.time(), []
     # Bedrijven die de vorige keer niet aan de beurt kwamen of het langst geleden slaagden, gaan voor.
     companies.sort(key=lambda c: state["companies"].get(company_key(c), {}).get("last_try", ""))

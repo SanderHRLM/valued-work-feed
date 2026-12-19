@@ -123,10 +123,12 @@ def write_all(state, run_keys, log, root):
     today = now[:10]
     new_today = [j for _, j in active if j["first_seen"] == today]
     closed_today = [j for j in state["jobs"].values() if j.get("closed_on") == today]
+    expired_today = [j for j in state["jobs"].values() if j.get("expired_on") == today]
     lines = [
         "# Run %s" % now, "",
         "- Actieve vacatures in feed: **%d**" % len(active),
-        "- Nieuw vandaag: **%d**, gesloten vandaag: **%d**" % (len(new_today), len(closed_today)),
+        "- Nieuw vandaag: **%d**, gesloten vandaag: **%d**, na 30 dagen losgelaten: **%d**"
+        % (len(new_today), len(closed_today), len(expired_today)),
         "- Bedrijven: %d ok, %d fout, %d overgeslagen" % (by_status["ok"], by_status["fout"], by_status["overgeslagen"]),
     ]
     try:
@@ -143,6 +145,8 @@ def write_all(state, run_keys, log, root):
         lines += ["", "## Nieuw"] + ["- %s — [%s](%s)" % (j["company"], j["title"], j["url"]) for j in new_today]
     if closed_today:
         lines += ["", "## Gesloten"] + ["- %s — %s" % (j["company"], j["title"]) for j in closed_today]
+    if expired_today:
+        lines += ["", "## Na 30 dagen losgelaten"] + ["- %s — %s" % (j["company"], j["title"]) for j in expired_today]
     for status, title in (("fout", "Fouten"), ("overgeslagen", "Overgeslagen")):
         sel = sorted((k, c) for k, c in comp.items() if c.get("status") == status)
         if sel:
