@@ -13,11 +13,12 @@ Function priority (at most two postings per employer are published, so order mat
 
 1. First choice: commercial roles (sales, business development, account and key account management,
    partnerships, merchant or client relations, marketing), operational roles (operations, programme and
-   project management, implementation, fulfilment and supply management) and executive or leadership roles
-   (C-level, managing director, country manager, VP, director, head of).
+   project management, implementation, fulfilment and supply management) and general or commercial leadership
+   roles (CEO, managing director, general manager, country manager, and VP, director or head of sales, marketing,
+   partnerships, product, operations or a business unit).
 2. Fallback, only when the employer has nothing from the first group: customer service, customer support and
-   customer success roles, and finance, accounting, controlling, HR, recruitment, design and office
-   management roles.
+   customer success roles, and finance, accounting, controlling, HR, payroll, recruitment, design and office
+   management roles, including leadership of those functions (for example HR director or CFO).
 
 Do not include:
 - Software development, engineering, data science, data engineering, DevOps, QA, IT administration and other
