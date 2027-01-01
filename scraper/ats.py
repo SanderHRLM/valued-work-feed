@@ -40,6 +40,9 @@ def detect(url):
     m = re.match(r"^([a-z0-9-]+)\.teamtailor\.com$", host)
     if m:
         return ("teamtailor", host)
+    m = re.match(r"^([a-z0-9-]+)\.pinpointhq\.com$", host)
+    if m:
+        return ("pinpoint", m.group(1))
     if host.endswith(".myworkdayjobs.com") and parts:
         tenant = host.split(".")[0]
         segs = [p for p in parts if not re.match(r"^[a-z]{2}(-[A-Z]{2})?$", p)]
@@ -246,6 +249,27 @@ def _workday(key):
         if len(posts) < 20 or offset >= total:
             break
     return out
+
+
+def _pinpoint(sub):
+    data = get("https://%s.pinpointhq.com/postings.json" % sub).json()
+    out = []
+    for j in data.get("data", []):
+        parts = [j.get("description") or ""]
+        for field, header in (("key_responsibilities", "Responsibilities"),
+                              ("skills_knowledge_expertise", "Skills and experience"), ("benefits", "Benefits")):
+            if j.get(field):
+                parts.append("<h3>%s</h3>%s" % (j.get(field + "_header") or header, j[field]))
+        out.append(
+            {
+                "title": (j.get("title") or "").strip(),
+                "url": j.get("url") or "",
+                "location": (j.get("location") or {}).get("name") or "",
+                "remote": j.get("workplace_type") == "remote",
+                "description_html": "".join(parts),
+            }
+        )
+    return [j for j in out if j["title"] and j["url"]]
 
 
 def fetch_detail(detail):
