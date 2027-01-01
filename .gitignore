@@ -1,0 +1,8 @@
+# Sleutels en geheimen horen nooit in deze (openbare) repository.
+*-key.json
+*key*.json
+service-account*.json
+google-indexing*.json
+credentials*.json
+.env
+__pycache__/
