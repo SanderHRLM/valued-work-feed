@@ -2,7 +2,7 @@
 import re
 import threading
 import time
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -17,19 +17,55 @@ _session.headers.update({"User-Agent": UA, "Accept-Language": "en,nl;q=0.8,de;q=
                          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"})
 
 
+# Sommige vacaturesystemen knijpen af zodra er snel achter elkaar wordt gevraagd (Workday geeft dan 429).
+# Voor die sites gaat er per site één verzoek tegelijk uit, met een korte pauze ertussen, en wordt er bij
+# een 429 langer gewacht. Meerdere bedrijven delen vaak één site (bijv. alle Pluxee-landen).
+SLOW_HOSTS = ("myworkdayjobs.com", "myworkdaysite.com", "icims.com")
+SLOW_GAP = 1.5   # seconden tussen twee verzoeken aan dezelfde trage site
+_host_locks, _host_last, _host_guard = {}, {}, threading.Lock()
+
+
+def _slow_host(url):
+    host = urlparse(url).netloc.lower()
+    return host if host.endswith(SLOW_HOSTS) else None
+
+
 def _request(method, url, **kw):
-    """Eén verzoek, met een paar herkansingen als de site vraagt om rustiger aan te doen of even hapert."""
-    for attempt in range(3):
-        try:
-            r = _session.request(method, url, timeout=TIMEOUT, **kw)
-        except (requests.ConnectionError, requests.Timeout):
+    """Eén verzoek, met herkansingen als de site vraagt om rustiger aan te doen of even hapert."""
+    host = _slow_host(url)
+    attempts = 6 if host else 3
+    for attempt in range(attempts):
+        if host:
+            with _host_guard:
+                hlock = _host_locks.setdefault(host, threading.Lock())
+            with hlock:
+                wait = _host_last.get(host, 0) + SLOW_GAP - time.time()
+                if wait > 0:
+                    time.sleep(wait)
+                _host_last[host] = time.time()
+                try:
+                    r = _session.request(method, url, timeout=TIMEOUT, **kw)
+                except (requests.ConnectionError, requests.Timeout):
+                    r = None
+        else:
+            try:
+                r = _session.request(method, url, timeout=TIMEOUT, **kw)
+            except (requests.ConnectionError, requests.Timeout):
+                r = None
+        if r is None:
             if attempt >= 1:   # onbereikbare sites kosten anders minuten per stuk
-                raise
+                raise requests.ConnectionError("geen verbinding met %s" % urlparse(url).netloc)
             time.sleep(3)
             continue
-        if r.status_code in (429, 502, 503, 504) and attempt < 2:
+        if r.status_code in (429, 502, 503, 504) and attempt < attempts - 1:
             wait = r.headers.get("Retry-After", "")
-            time.sleep(min(int(wait), 20) if wait.isdigit() else 5 * (attempt + 1))
+            if wait.isdigit():
+                pause = min(int(wait), 60)
+            else:
+                pause = min(10 * 2 ** attempt, 60) if host else 5 * (attempt + 1)
+            if host:   # de hele site even met rust laten, ook voor andere bedrijven op dezelfde site
+                _host_last[host] = time.time() + pause - SLOW_GAP
+            time.sleep(pause)
             continue
         r.raise_for_status()
         return r
