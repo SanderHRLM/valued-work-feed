@@ -21,13 +21,17 @@ _session.headers.update({"User-Agent": UA, "Accept-Language": "en,nl;q=0.8,de;q=
 # Voor die sites gaat er per site één verzoek tegelijk uit, met een korte pauze ertussen, en wordt er bij
 # een 429 langer gewacht. Meerdere bedrijven delen vaak één site (bijv. alle Pluxee-landen).
 SLOW_HOSTS = ("myworkdayjobs.com", "myworkdaysite.com", "icims.com")
-SLOW_GAP = 1.5   # seconden tussen twee verzoeken aan dezelfde trage site
+SLOW_GAP = 2.0   # seconden tussen twee verzoeken aan dezelfde trage site
 _host_locks, _host_last, _host_guard = {}, {}, threading.Lock()
 
 
 def _slow_host(url):
+    """Sleutel voor de wachtrij. Workday knijpt af over al zijn klantsites heen (per IP-adres), dus alle
+    Workday-adressen delen één wachtrij; andere trage sites krijgen er elk een eigen."""
     host = urlparse(url).netloc.lower()
-    return host if host.endswith(SLOW_HOSTS) else None
+    if not host.endswith(SLOW_HOSTS):
+        return None
+    return "workday" if "myworkday" in host else host
 
 
 def _request(method, url, **kw):
