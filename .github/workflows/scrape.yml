@@ -2,7 +2,7 @@ name: Vacatures ophalen
 
 on:
   schedule:
-    - cron: "0 5 * * 1"   # elke maandag 05:00 UTC
+    - cron: "0 5 * * 1,4"   # elke maandag en donderdag 05:00 UTC
   workflow_dispatch:
     inputs:
       limit:
