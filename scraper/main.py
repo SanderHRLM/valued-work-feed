@@ -122,6 +122,12 @@ def list_candidates(c, cstate, use_llm):
             url = ats.fallback_page(*found) or url
             if not url or (ats.detect(url) and not ats.fallback_page(*found)):
                 raise
+    # In companies.csv kan careers_url "linkedin" of "none" zijn: bewust overslaan, geen fout.
+    marker = (url or "").strip().lower()
+    if marker == "linkedin":
+        raise Skip("alleen LinkedIn (niet uit te lezen zonder login)")
+    if marker == "none":
+        raise Skip("geen vacaturepagina bekend")
     if not url:
         raise Skip("geen carrièrepagina bekend")
     if "linkedin.com" in url:
