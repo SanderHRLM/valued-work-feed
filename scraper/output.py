@@ -30,6 +30,17 @@ PAGE = (
 REDIRECT = '<script>if(/valued\\.work/.test(document.referrer)){location.replace(%s)}</script>'
 EMPLOYMENT = {"Full-time": "FULL_TIME", "Part-time": "PART_TIME", "Internship": "INTERN", "Contract": "CONTRACTOR",
               "Temporary": "TEMPORARY"}
+# Lijstpagina per JBoard-categorie (zie write_all).
+CATEGORY_PAGES = [("gift-cards", "Gift card jobs"), ("loyalty", "Loyalty jobs"), ("incentives", "Incentive jobs"),
+                  ("recognition", "Employee recognition jobs"), ("other", "Other jobs")]
+
+
+def category_slug(cat):
+    c = (cat or "").lower()
+    for key, slug in (("gift", "gift-cards"), ("loyal", "loyalty"), ("incentive", "incentives"), ("recogn", "recognition")):
+        if key in c:
+            return slug
+    return "other"
 
 
 def json_ld(jid, j):
@@ -113,10 +124,27 @@ def write_all(state, run_keys, log, root):
     for old in jobs_dir.glob("*.html"):
         if old.name not in keep:
             old.unlink()
+    # JBoard kan de categorie niet uit een vacature halen (de Auto Tagger zit niet in ons abonnement). Daarom
+    # staat elke categorie op een eigen lijstpagina (public/c/<categorie>.html), met in JBoard per pagina een
+    # aggregator die die categorie toekent. Vacatures die JBoard al via de overzichtspagina had opgehaald
+    # (data/legacy_pids.json) blijven alleen daar staan, zodat ze niet dubbel binnenkomen; die lijst loopt
+    # vanzelf leeg zodra ze verlopen.
+    legacy_file = root / "data" / "legacy_pids.json"
+    legacy = set(json.loads(legacy_file.read_text(encoding="utf-8"))) if legacy_file.exists() else None
+    pairs = [(j.get("pid") or job_id(k), j, row) for (k, j), row in zip(active, rows)]
+
+    def listing(title, sel):
+        return PAGE % (html.escape(title), "", "<h1>%s</h1><p>%d open jobs · updated %s</p>%s"
+                       % (html.escape(title), len(sel), now, "\n".join(p[2] for p in sel)))
+
     (pub / "index.html").write_text(
-        PAGE % ("valued.work job feed", "",
-                "<h1>valued.work job feed</h1><p>%d open jobs · updated %s</p>%s" % (len(active), now, "\n".join(rows))),
-        encoding="utf-8")
+        listing("valued.work job feed", [p for p in pairs if legacy is None or p[0] in legacy]), encoding="utf-8")
+    cat_dir = pub / "c"
+    cat_dir.mkdir(exist_ok=True)
+    for slug, label in CATEGORY_PAGES:
+        sel = [p for p in pairs if legacy is not None and p[0] not in legacy
+               and category_slug(p[1].get("category", "")) == slug]
+        (cat_dir / (slug + ".html")).write_text(listing("valued.work job feed · " + label, sel), encoding="utf-8")
 
     comp = {k: state["companies"].get(k, {}) for k in run_keys}
     by_status = Counter(c.get("status", "niet gedraaid") for c in comp.values())
