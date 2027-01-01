@@ -1,0 +1,62 @@
+name: Google Indexing API
+
+# Meldt nieuwe en verwijderde vacatures van valued.work bij Google.
+# Voorlopig alleen met de hand te starten (test). Na akkoord draait hij automatisch na elke scraper-run.
+on:
+  workflow_dispatch:
+    inputs:
+      test_url:
+        description: "Alleen deze ene vacature-URL melden (test)"
+        required: false
+      dry_run:
+        description: "Proefrun: niets melden, alleen laten zien wat er zou gebeuren"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  indexing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests google-auth
+      - name: Sleutel klaarzetten (wordt nooit geprint of opgeslagen in de repo)
+        env:
+          GOOGLE_INDEXING_KEY: ${{ secrets.GOOGLE_INDEXING_KEY }}
+        run: |
+          if [ -n "$GOOGLE_INDEXING_KEY" ]; then
+            umask 077
+            printf '%s' "$GOOGLE_INDEXING_KEY" > "$RUNNER_TEMP/google-indexing-key.json"
+            echo "GOOGLE_INDEXING_KEY_FILE=$RUNNER_TEMP/google-indexing-key.json" >> "$GITHUB_ENV"
+          fi
+      - name: Vacatures melden bij Google
+        env:
+          TEST_URL: ${{ inputs.test_url }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=""
+          [ -n "$TEST_URL" ] && ARGS="$ARGS --test-url $TEST_URL"
+          [ "$DRY_RUN" = "true" ] && ARGS="$ARGS --dry-run"
+          python -m scraper.google_indexing $ARGS
+      - name: Status vastleggen
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/google-indexing-key.json"
+          git config user.name "valued-work-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/indexing_state.json 2>/dev/null || true
+          git add data/indexing_last_run.md 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Google Indexing $(date -u +%F)"
+          git pull --rebase -X theirs origin main || git pull --rebase origin main
+          git push
