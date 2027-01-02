@@ -21,6 +21,7 @@ Gebruik:
   python -m scraper.google_indexing --limit 10      # hooguit 10 meldingen (test)
 """
 import argparse
+import html
 import json
 import os
 import re
@@ -110,8 +111,9 @@ def job_number(url):
 
 
 # ------------------------------------------------------------------- pagina --
-def has_job_posting(html):
-    for m in re.finditer(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", html, re.S | re.I):
+def job_posting(page):
+    """Geeft het JobPosting-object uit de JSON-LD van de pagina, of None."""
+    for m in re.finditer(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", page, re.S | re.I):
         try:
             data = json.loads(m.group(1).strip())
         except ValueError:
@@ -124,21 +126,26 @@ def has_job_posting(html):
             elif isinstance(x, dict):
                 t = x.get("@type")
                 if t == "JobPosting" or (isinstance(t, list) and "JobPosting" in t):
-                    return True
+                    return x
                 stack += [v for v in x.values() if isinstance(v, (dict, list))]
-    return False
+    return None
+
+
+def posting_title(posting):
+    """De echte titel uit de JobPosting (niet uit de URL: JBoard laat niet-Latijnse tekens weg in de slug)."""
+    return html.unescape(str((posting or {}).get("title") or "")).strip()
 
 
 def check_page(url):
-    """Geeft (status, heeft_jobposting). Status 0 bij een verbindingsfout."""
+    """Geeft (status, jobposting-object of None). Status 0 bij een verbindingsfout."""
     try:
         r = polite_get(url)
     except requests.RequestException:
-        return 0, False
+        return 0, None
     # Doorgestuurd naar een andere pagina: niet de vacature zelf.
     if r.history and r.url.rstrip("/") != url.rstrip("/"):
-        return r.history[0].status_code, False
-    return r.status_code, r.status_code == 200 and has_job_posting(r.text)
+        return r.history[0].status_code, None
+    return r.status_code, job_posting(r.text) if r.status_code == 200 else None
 
 
 # ----------------------------------------------------------------- google --
@@ -169,7 +176,7 @@ def publish(gs, url, kind):
 
 # -------------------------------------------------------------------- run --
 def run(args):
-    report = {"updated": [], "deleted": [], "errors": [], "skipped": [], "queue": 0, "stopped": ""}
+    report = {"updated": [], "deleted": [], "errors": [], "skipped": [], "queue": 0, "stopped": "", "titles": {}}
     key_file = os.environ.get("GOOGLE_INDEXING_KEY_FILE", "")
     if not args.dry_run and not (key_file and Path(key_file).is_file()):
         print("Sleutel ontbreekt: zet GOOGLE_INDEXING_KEY_FILE op het pad van het JSON-bestand van het "
@@ -228,6 +235,11 @@ def run(args):
             if status != 200 or not posting:
                 report["skipped"].append("%s: status %s%s" % (url, status, "" if posting else ", geen JobPosting"))
                 continue
+            title = posting_title(posting)
+            if not title:
+                report["skipped"].append("%s: JobPosting zonder titel" % url)
+                continue
+            report["titles"][url] = title
             if args.dry_run:
                 report["updated"].append(url)
                 budget -= 1
@@ -265,7 +277,10 @@ def summary(report, dry_run):
     for title, key in (("Gemeld", "updated"), ("Verwijderd gemeld", "deleted"), ("Fouten", "errors"),
                        ("Overgeslagen", "skipped")):
         if report[key]:
-            lines += ["", "## %s" % title] + ["- " + x for x in report[key][:200]]
+            items = report[key][:200]
+            if key in ("updated", "deleted"):
+                items = [("%s: %s" % (report["titles"][x], x)) if report["titles"].get(x) else x for x in items]
+            lines += ["", "## %s" % title] + ["- " + x for x in items]
     return "\n".join(lines) + "\n"
 
 
