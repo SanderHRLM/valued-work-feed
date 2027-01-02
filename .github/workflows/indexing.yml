@@ -1,8 +1,14 @@
 name: Google Indexing API
 
 # Meldt nieuwe en verwijderde vacatures van valued.work bij Google.
-# Voorlopig alleen met de hand te starten (test). Na akkoord draait hij automatisch na elke scraper-run.
+# Draait automatisch na elke scraper-run ("Vacatures ophalen", ma en do) en elke ochtend, zodat vacatures
+# die JBoard na de scraper-run importeert ook snel gemeld worden. Met de hand starten kan ook.
 on:
+  workflow_run:
+    workflows: ["Vacatures ophalen"]
+    types: [completed]
+  schedule:
+    - cron: "23 8 * * *"
   workflow_dispatch:
     inputs:
       test_url:
@@ -25,6 +31,7 @@ concurrency:
 
 jobs:
   indexing:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
