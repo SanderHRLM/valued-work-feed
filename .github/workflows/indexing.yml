@@ -12,6 +12,9 @@ on:
         description: "Proefrun: niets melden, alleen laten zien wat er zou gebeuren"
         type: boolean
         default: false
+      limit:
+        description: "Hooguit zoveel meldingen deze run (leeg = 150 per dag)"
+        required: false
 
 permissions:
   contents: write
@@ -43,10 +46,12 @@ jobs:
         env:
           TEST_URL: ${{ inputs.test_url }}
           DRY_RUN: ${{ inputs.dry_run }}
+          LIMIT: ${{ inputs.limit }}
         run: |
           ARGS=""
           [ -n "$TEST_URL" ] && ARGS="$ARGS --test-url $TEST_URL"
           [ "$DRY_RUN" = "true" ] && ARGS="$ARGS --dry-run"
+          if [ -n "$LIMIT" ]; then ARGS="$ARGS --limit $LIMIT"; fi
           python -m scraper.google_indexing $ARGS
       - name: Status vastleggen
         if: always()
