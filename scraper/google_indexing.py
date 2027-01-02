@@ -18,6 +18,7 @@ Gebruik:
   python -m scraper.google_indexing                 # gewone run
   python -m scraper.google_indexing --dry-run       # alleen laten zien wat er zou gebeuren
   python -m scraper.google_indexing --test-url URL  # één vacature testen
+  python -m scraper.google_indexing --limit 10      # hooguit 10 meldingen (test)
 """
 import argparse
 import json
@@ -177,6 +178,8 @@ def run(args):
     state = load_state()
     gs = None if args.dry_run else google_session(key_file)
     budget = max(0, DAILY_LIMIT - state["quota"]["used"])
+    if args.limit:
+        budget = min(budget, args.limit)
 
     if args.test_url:
         todo_new, todo_gone = [args.test_url], []
@@ -270,6 +273,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--test-url")
+    ap.add_argument("--limit", type=int, help="hooguit zoveel meldingen deze run (bijv. 10 voor een test)")
     args = ap.parse_args()
     report, code = run(args)
     text = summary(report, args.dry_run)
