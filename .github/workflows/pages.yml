@@ -1,0 +1,35 @@
+name: Pages publiceren (insights)
+
+# Publiceert public/ naar GitHub Pages zodra er iets in public/insights verandert,
+# zonder de (betaalde) scraper te draaien.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/insights/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a gift card reaches a reward catalogue | valued.work</title>
+<meta name="description" content="Interactive explainer of the B2B gift card chain: brands, core sources, aggregators, reward platforms, companies and employees.">
+<meta name="robots" content="noindex">
+<script>if(location.hash==='#embed')document.documentElement.classList.add('embed')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--card:#ffffff;--ink:#0f172a;--text:#212529;--mute:#64748b;--pur:#481f7d;--pur2:#6b3fa8;--lav:#efe9f7;--blue:#2d3a94;--line:#e2e0da}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Roboto,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.12}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+button{font:500 15px Roboto,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--pur);background:var(--card);color:var(--pur);cursor:pointer}
+button:focus-visible,.node:focus-visible{outline:3px solid var(--pur2);outline-offset:2px}
+button.on{background:var(--pur);color:#fff}
+html.embed .hero,html.embed .two,html.embed .foot{display:none}html.embed body{background:transparent}html.embed .map{padding-top:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--pur);color:#f6f5f2;padding:30px 0 26px}
+.hero h1{color:#f6f5f2;font-size:clamp(26px,4.2vw,40px);font-weight:700;max-width:24ch}
+.hero p{max-width:64ch;margin:10px 0 0;color:#e9e2f4}
+.figs{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:20px}
+.figs b{display:block;font-size:32px;font-weight:800;color:#fff}
+.figs span{font-size:14px;color:#e9e2f4}
+.dots{display:inline-flex;gap:5px;margin-bottom:12px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#aeb8ff}
+.dots i:nth-child(2){width:11px;height:11px}.dots i:nth-child(3){width:13px;height:13px}
+</style>
+<header class="hero"><div class="wrap">
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<h1>Up to five companies sit between a brand and the person who picks its gift card</h1>
+<p>In B2B gifting, a card rarely goes straight from the brand to the company that hands it out. It passes through core sources, aggregators and reward platforms. The map below shows the route; the walkthrough explains each stop.</p>
+<div class="figs">
+<div><b>40+</b><span>major gift card aggregators worldwide</span></div>
+<div><b>10 to 12</b><span>core source integrations per aggregator</span></div>
+<div><b>2</b><span>aggregators used by a typical platform buyer</span></div>
+</div>
+</div></header>
+
+<style>
+.map{padding:28px 0 6px}
+.map h2{font-size:26px;font-weight:800}
+.map p.sub{margin:6px 0 16px;color:var(--mute);max-width:70ch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+svg{display:block;width:100%;height:auto;font-family:Roboto,sans-serif}
+svg .n rect{fill:#fff;stroke:#cfcbe0;stroke-width:1.5;transition:.25s}
+svg .n text{fill:var(--ink);font-size:15px;font-weight:700}
+svg .n text.s{fill:var(--mute);font-size:12px;font-weight:400}
+svg .n.hi rect{fill:var(--lav);stroke:var(--pur);stroke-width:2.5}
+svg .main{stroke:var(--pur);stroke-width:2.5;fill:none}
+svg .dash{stroke:var(--blue);stroke-width:2;fill:none;stroke-dasharray:6 6}
+svg .money{stroke:#9aa3b2;stroke-width:2;fill:none;stroke-dasharray:3 6}
+svg .lbl{font-size:12px;fill:var(--mute)}
+svg .lblp{font-size:12px;fill:var(--pur);font-weight:500}
+svg .lblb{font-size:12px;fill:var(--blue);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:34px;border-top:3px solid var(--pur)}
+.legend i.d{border-top:2px dashed var(--blue)}
+.legend i.m{border-top:2px dotted #9aa3b2}
+#mapV{display:none}
+@media(max-width:700px){#mapH{display:none}#mapV{display:block}}
+</style>
+<section class="wrap map">
+<h2>The route of one gift card</h2>
+<p class="sub">Solid arrows show the usual platform route. Dashed lines show the shortcuts and back-up connections that make the chain work.</p>
+<div class="box">
+<svg id="mapH" viewBox="0 0 1190 400" role="img" aria-label="Route map: brand to core source to super aggregator to sub-aggregator to reward platform to company to employee, with a dashed direct route from brand to company, a dashed back-up link from the super aggregator to the platform through a second aggregator, and a dotted line for money flowing back.">
+<defs>
+<marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#481f7d"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2d3a94"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b2"/></marker>
+</defs>
+<path class="dash" d="M85 160 C85 40 935 40 935 158" marker-end="url(#ab)"/>
+<text class="lblb" x="510" y="62" text-anchor="middle">Direct route: a company buys straight from the brand</text>
+<g id="harr"></g>
+<path class="dash" d="M425 240 L425 300 L765 300 L765 242" marker-end="url(#ab)"/>
+<rect x="525" y="282" width="140" height="36" rx="8" fill="#fff" stroke="#2d3a94" stroke-dasharray="4 4"/>
+<text class="lblb" x="595" y="305" text-anchor="middle">second aggregator</text>
+<text class="lbl" x="595" y="338" text-anchor="middle">platforms connect to two: back-up, coverage, price check</text>
+<path class="money" d="M1150 372 L70 372" marker-end="url(#ag)"/>
+<text class="lbl" x="610" y="392" text-anchor="middle">money flows back up the chain; every layer keeps a small margin</text>
+<g id="hn"></g>
+</svg>
+<svg id="mapV" viewBox="0 0 360 820" role="img" aria-label="Route map from brand down to employee, with a dashed direct route and a dashed back-up aggregator link.">
+<defs>
+<marker id="vp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#481f7d"/></marker>
+<marker id="vb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2d3a94"/></marker>
+</defs>
+<path class="dash" d="M70 41 C10 41 10 551 70 551" marker-end="url(#vb)"/>
+<text class="lblb" x="22" y="296" transform="rotate(-90 22 296)" text-anchor="middle">direct route</text>
+<path class="dash" d="M280 245 C340 245 340 449 280 449" marker-end="url(#vb)"/>
+<text class="lblb" x="345" y="347" transform="rotate(90 345 347)" text-anchor="middle">second aggregator</text>
+<g id="vn"></g>
+</svg>
+<div class="legend">
+<span><i></i>usual route of the card</span>
+<span><i class="d"></i>shortcut or back-up link</span>
+<span><i class="m"></i>money flowing back</span>
+</div>
+</div>
+</section>
+
+<style>
+.stage{padding:26px 0 6px}
+.stage h2{font-size:26px;font-weight:800;margin-bottom:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ctl .sp{flex:1}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--pur);transition:width .4s}
+.panel{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--pur);border-radius:12px;padding:18px 20px;min-height:140px}
+.panel h3{font-size:22px;font-weight:800}
+.panel p{margin:8px 0 0;max-width:76ch}
+.panel .ex{color:var(--mute);font-size:15px}
+.panel .k{display:inline-block;background:var(--lav);color:var(--pur);font-size:13px;font-weight:500;border-radius:20px;padding:2px 10px;margin-bottom:8px}
+</style>
+<section class="wrap stage">
+<h2>Follow the card, stop by stop</h2>
+<div class="ctl">
+<button id="rPlat" class="on">Platform route</button>
+<button id="rDir">Direct route</button>
+<span class="sp"></span>
+<button id="prev">Previous</button>
+<button id="next" class="on">Follow the card</button>
+</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="panel" id="panel" aria-live="polite"></div>
+</section>
+
+<style>
+.two{padding:30px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.two h2{font-size:24px;font-weight:800;margin-bottom:10px}
+.two>div>p{margin:0 0 12px}
+.src{display:grid;gap:10px}
+.src div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.src b{color:var(--ink)}
+.src span{display:block;color:var(--mute);font-size:14px}
+.why{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.why div{display:grid;grid-template-columns:2em minmax(0,1fr);align-items:baseline;gap:6px}
+.why em{font-style:normal;font-weight:800;font-size:20px;color:var(--pur)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap two">
+<div>
+<h2>Five kinds of core source</h2>
+<p>The core source is where the card number and PIN are created and stored. Everyone who wants a brand's cards has to connect to it, directly or through someone who already has.</p>
+<div class="src" id="src"></div>
+</div>
+<div>
+<h2>Why buyers pick one aggregator over another</h2>
+<p>Platform buyers usually connect to two aggregators: to fill gaps in the catalogue, to keep running if one API goes down, and to compare prices. When choosing, the same factors come back every time.</p>
+<div class="why" id="why"></div>
+</div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--mute);font-size:14px}
+.foot a{color:var(--pur);font-weight:500}
+</style>
+<footer class="foot"><div class="wrap">
+Based on the talk "Gift card aggregators demystified" by Eric Thiegs (NeoCurrency) at the GCVA Conference. Figures are his estimates. Made by <a href="https://www.valued.work">valued.work</a>, the job board for gift cards, loyalty and incentives.
+</div></footer>
+
+<script>
+{
+const P=[
+{t:'Brand',s:'Amazon, Uber, retail',h:'The brand wants its cards everywhere',p:'A brand issues gift cards and wants them in as many reward programmes as possible. Selling to thousands of companies one by one is a lot of invoicing, support and integration work.',x:'Example: Uber, whose cards end up in employee reward catalogues all over the world.'},
+{t:'Core source',s:'card and PIN live here',h:'Where the card is created',p:'The core source generates and stores the card number and PIN. For many brands that is a processor or programme manager; the largest brands do it themselves.',x:'Example: Uber uses TDS as its processor.'},
+{t:'Super aggregator',s:'10 to 12 integrations',h:'One connection instead of twelve',p:'A super aggregator connects to many core sources and manages a separate float account and technical integration for each. It then offers all of those brands through a single API.',x:'This is where the hard work of integrations, money flows and security sits.'},
+{t:'Sub-aggregator',s:'fills catalogue gaps',h:'Aggregators buy from each other',p:'No aggregator is connected to every core source, so aggregators partner with each other to fill the gaps. They are partners and competitors at the same time, which is why they rarely share customer lists.',x:'Result: a brand often cannot see who its end buyers are beyond this point.'},
+{t:'Reward platform',s:'recognition, incentive',h:'Builds the catalogue people choose from',p:'Employee recognition and incentive platforms want a large catalogue without hundreds of integrations. They usually connect to two aggregators and focus on their own software and clients.',x:'Think of recognition platforms and incentive agencies that run programmes for large employers.'},
+{t:'Company',s:'runs the programme',h:'Pays for the rewards',p:'The company that rewards its staff, customers or partners. Smaller buyers often go straight to a brand; most larger programmes run through a platform.',x:'Direct buyers can spend anything from a thousand to several million a year.'},
+{t:'Employee',s:'picks and spends',h:'Picks the card and spends it',p:'The employee celebrating ten years at the company opens the catalogue and chooses a gift card. It arrives in seconds, after passing through up to five companies.',x:'Real-time delivery is now expected, thanks largely to aggregator APIs.'}];
+const ROUTES={plat:[0,1,2,3,4,5,6],dir:[0,5,6]};
+const SRC=[['Self-processors','Brands that create their own cards and PINs in house, such as the largest retailers and tech companies.'],['Third-party issuers','Firms that carry the financial liability for unspent balances on behalf of brands.'],['Original content','A company that creates its own gift card product and distributes it.'],['Processors','Technology companies that run the card systems for many brands.'],['Programme managers','Companies that run open or closed loop card programmes for others.']];
+const WHY=['Price and fees','Choice of cards, open and closed loop','Speed and security of the system','Client support and account management','Countries, currencies and FX handling','Self-service through API or dashboard','Trust: who picks up the phone when it matters'];
+const $=i=>document.getElementById(i);
+const node=(i,x,y,w,h)=>'<g class="n" data-i="'+i+'" tabindex="0" role="button" aria-label="'+P[i].t+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10"/><text x="'+(x+w/2)+'" y="'+(y+h/2-3)+'" text-anchor="middle">'+P[i].t+'</text><text class="s" x="'+(x+w/2)+'" y="'+(y+h/2+15)+'" text-anchor="middle">'+P[i].s+'</text></g>';
+$('hn').innerHTML=P.map((n,i)=>node(i,20+i*170,160,130,80)).join('');$('harr').innerHTML=P.slice(1).map((n,i)=>'<line class="main" x1="'+(150+i*170)+'" y1="200" x2="'+(186+i*170)+'" y2="200" marker-end="url(#ap)"/>').join('');
+let v='';P.forEach((n,i)=>{v+=node(i,70,i*102+10,210,62);if(i<6)v+='<line class="main" x1="175" y1="'+(i*102+74)+'" x2="175" y2="'+(i*102+108)+'" marker-end="url(#vp)"/>';});
+$('vn').innerHTML=v;
+$('src').innerHTML=SRC.map(s=>'<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('');
+$('why').innerHTML=WHY.map((w,i)=>'<div><em>'+(i+1)+'</em><span>'+w+'</span></div>').join('');
+let route='plat',step=-1;
+function show(){const r=ROUTES[route];
+document.querySelectorAll('svg .n').forEach(g=>{const i=+g.dataset.i;g.classList.toggle('hi',step>=0&&r[step]===i);g.style.opacity=r.includes(i)?1:.35;});
+$('bar').style.width=(step<0?0:((step+1)/r.length*100))+'%';
+const n=step>=0?P[r[step]]:null;
+$('panel').innerHTML=n?'<span class="k">Stop '+(step+1)+' of '+r.length+'</span><h3>'+n.h+'</h3><p>'+n.p+'</p><p class="ex">'+n.x+'</p>':(route==='plat'?'<h3>The platform route</h3><p>Most B2B volume travels this way: from brand to core source, through one or more aggregators, into a reward platform and finally to the person who picks the card. Press "Follow the card", or click a stop on the map.</p>':'<h3>The direct route</h3><p>A company buys straight from the brand, through its portal or with a bulk order. The brand keeps the relationship and the data, but has to handle every buyer itself.</p>');
+$('next').textContent=step<0?'Follow the card':(step>=r.length-1?'Start again':'Next stop');}
+function go(i){const r=ROUTES[route];if(r.includes(i)){step=r.indexOf(i);show();}}
+$('next').onclick=()=>{const r=ROUTES[route];step=step>=r.length-1?-1:step+1;show();};
+$('prev').onclick=()=>{step=Math.max(-1,step-1);show();};
+$('rPlat').onclick=()=>{route='plat';step=-1;$('rPlat').classList.add('on');$('rDir').classList.remove('on');show();};
+$('rDir').onclick=()=>{route='dir';step=-1;$('rDir').classList.add('on');$('rPlat').classList.remove('on');show();};
+document.querySelectorAll('svg').forEach(s=>{s.addEventListener('click',e=>{const g=e.target.closest('.n');if(g)go(+g.dataset.i);});s.addEventListener('keydown',e=>{const g=e.target.closest('.n');if(g&&e.key==='Enter')go(+g.dataset.i);});});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.n'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();});
+show();
+}
+</script>
+</body>
+</html>
